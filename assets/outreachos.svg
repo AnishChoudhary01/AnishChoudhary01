@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="162" viewBox="0 0 900 162" role="img" aria-labelledby="title desc">
+<title id="title">OutreachOS engineering case file</title><desc id="desc">Full-stack email automation. Persistent scheduling · retries · rate limiting. NODE.JS / BULLMQ / REDIS / POSTGRESQL</desc>
+<style>
+@media (prefers-reduced-motion: reduce) { .motion { display:none } }
+</style>
+<defs>
+ <pattern id="halftone" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.4" cy="1.4" r="0.9" fill="#09070e" opacity=".38"/></pattern>
+ <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#d3baff" opacity=".12" stroke-width="2"/></pattern>
+ <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a778ff"/><stop offset=".45" stop-color="#6834d4"/><stop offset="1" stop-color="#31117f"/></linearGradient>
+ <linearGradient id="panel"><stop stop-color="#0d0a12"/><stop offset="1" stop-color="#201335"/></linearGradient>
+</defs>
+
+    <rect x="1" y="1" width="898" height="160" rx="5" fill="url(#panel)" stroke="#513777"/>
+    <path d="M650 1H899V161H600Z" fill="#201332"/><path d="M650 1H899V161H600Z" fill="url(#hatch)"/>
+    <path d="M650 1L600 161" stroke="#7048ad" stroke-width="1"/>
+    <path d="M1 1h6v160H1Z" fill="#8f59ff"/>
+    <text x="25" y="25" fill="#bd99ff" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="12" font-weight="700" letter-spacing="2">CASE FILE / 03</text>
+    <text x="24" y="66" fill="#f4f0eb" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" letter-spacing="-1">OutreachOS</text>
+    <text x="25" y="93" fill="#f4f0eb" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" >Full-stack email automation</text>
+    <text x="25" y="116" fill="#c3b6d3" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" >Persistent scheduling · retries · rate limiting</text>
+    <text x="25" y="143" fill="#c3a4ff" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="12" font-weight="700" >NODE.JS / BULLMQ / REDIS / POSTGRESQL</text>
+    <path d="M645 48h45m-38 12h27m-38 70h43" stroke="#ab80f6" stroke-width="2" stroke-dasharray="7 4"/><rect x="695" y="40" width="102" height="70" rx="4" fill="#35205b" stroke="#d7c2ff" stroke-width="2"/><path d="M697 42l49 37 49-37m-98 66 36-34m62 34-36-34" fill="none" stroke="#d7c2ff" stroke-width="2"/><path d="M797 75h38v-28m0 28v33m0-61h21m-21 61h21" fill="none" stroke="#b387ff" stroke-width="2"/><circle cx="857" cy="47" r="6" fill="#a779ff"/><circle cx="857" cy="108" r="6" fill="#a779ff"/>
+    <path d="M874 14h12v12m0-12-15 15" stroke="#c3a4ff" fill="none" stroke-width="1.5"/>
+    
+</svg>

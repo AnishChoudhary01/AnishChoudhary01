@@ -1,23 +1,48 @@
 <p align="center">
-  <img src="./space.gif" width="40%">
+  <img src="assets/hero.svg" alt="Anish Choudhary — Midnight Protocol. Software engineering, backend systems and applied AI." width="100%">
 </p>
 
-[![Typing SVG](https://readme-typing-svg.herokuapp.com?color=0E0E55&size=30&center=true&vCenter=true&width=900&lines=Hi+there+👋,+I'm+Anish+Choudhary,A+CS+Student🚀)](https://git.io/typing-svg)
+<p align="center">
+  <a href="https://github.com/AnishChoudhary01?tab=repositories">Repositories</a> &nbsp;·&nbsp;
+  <a href="#classified-operations">Projects</a> &nbsp;·&nbsp;
+  <a href="#technical-arsenal">Tech stack</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/anish-choudhary-0089a1342">LinkedIn</a>
+</p>
 
-## 🌐 Socials:
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/anish-choudhary-0089a1342)
-[![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/c0u4Xs8BVM/)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:anish.choudhary.23cse@bmu.edu.in)
+## Developer dossier
 
----
-# 💻 Tech Stack:
-![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB) ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![React Native](https://img.shields.io/badge/react_native-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=for-the-badge&logo=PyTorch&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) ![Selenium](https://img.shields.io/badge/-selenium-%43B02A?style=for-the-badge&logo=selenium&logoColor=white) ![Cisco](https://img.shields.io/badge/cisco-%23049fd9.svg?style=for-the-badge&logo=cisco&logoColor=black)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.shion.dev/api?username=AnishChoudhary01&theme=dark&hide_border=false&include_all_commits=false&count_private=false)<br/>
-![](https://streak-stats.demolab.com/?user=AnishChoudhary01&theme=dark&hide_border=false)<br/>
-![](https://github-readme-stats.shion.dev/api/top-langs/?username=AnishChoudhary01&theme=dark&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
+I'm **Anish Choudhary**, a B.Tech Computer Science student at BML Munjal University (2027).
 
----
-[![](https://komarev.com/ghpvc/?username=AnishChoudhary01&icon=0&color=0)](https://visitcount.itsvg.in)
+I enjoy building reliable backend systems and applying AI to real-world engineering problems. My current focus is **Java, backend engineering, distributed systems fundamentals and agentic AI**.
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+## Classified operations
+
+[![CyberRecon — Multi-agent cybersecurity investigation. Evidence correlation, MITRE ATT&CK, RAG. Python, ADK, CrewAI, FastAPI.](assets/cyberrecon.svg)](https://github.com/AnishChoudhary01?tab=repositories&q=CyberRecon)
+
+[![Flood Detection — Spatiotemporal flood intelligence. Satellite imagery, terrain and predictive models. PyTorch, Sentinel, geospatial data.](assets/flood.svg)](https://github.com/AnishChoudhary01?tab=repositories&q=flood)
+
+[![OutreachOS — Full-stack email automation. Persistent scheduling, retries and rate limiting. Node.js, BullMQ, Redis, PostgreSQL.](assets/outreachos.svg)](https://github.com/AnishChoudhary01?tab=repositories&q=Outreach)
+
+## Technical arsenal
+
+| Domain | Tools & technologies |
+| :--- | :--- |
+| **Languages** | Java · Python · JavaScript · SQL |
+| **Backend & web** | FastAPI · Node.js · REST APIs · React |
+| **Data & infrastructure** | PostgreSQL · MySQL · MongoDB · Redis · BullMQ · ChromaDB |
+| **Applied AI** | PyTorch · Scikit-learn · OpenCV · Sentence Transformers |
+| **Agentic systems** | LLMs · RAG · MCP · A2A · Google ADK · CrewAI |
+
+## Activity intelligence
+
+<a href="https://github.com/AnishChoudhary01?tab=repositories"><img src="assets/stats.svg" alt="GitHub activity statistics, refreshed daily from GitHub. No values displayed before the first successful sync." width="100%"></a>
+
+<a href="https://github.com/AnishChoudhary01"><img src="assets/contributions.svg" alt="GitHub contribution calendar in violet, with an animated signal scanner." width="100%"></a>
+
+<sub>Source: GitHub GraphQL API. The contribution calendar covers the range returned by GitHub; statistics refresh daily.</sub>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/anish-choudhary-0089a1342">Connect on LinkedIn</a>
+</p>
+
+<img src="assets/footer.svg" alt="End of transmission." width="100%">

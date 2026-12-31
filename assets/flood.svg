@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="162" viewBox="0 0 900 162" role="img" aria-labelledby="title desc">
+<title id="title">Flood detection research case file</title><desc id="desc">Spatiotemporal flood intelligence. Satellite imagery · terrain · predictive models. PYTORCH / SENTINEL / GEO DATA</desc>
+<style>
+@media (prefers-reduced-motion: reduce) { .motion { display:none } }
+</style>
+<defs>
+ <pattern id="halftone" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.4" cy="1.4" r="0.9" fill="#09070e" opacity=".38"/></pattern>
+ <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#d3baff" opacity=".12" stroke-width="2"/></pattern>
+ <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a778ff"/><stop offset=".45" stop-color="#6834d4"/><stop offset="1" stop-color="#31117f"/></linearGradient>
+ <linearGradient id="panel"><stop stop-color="#0d0a12"/><stop offset="1" stop-color="#201335"/></linearGradient>
+</defs>
+
+    <rect x="1" y="1" width="898" height="160" rx="5" fill="url(#panel)" stroke="#513777"/>
+    <path d="M650 1H899V161H600Z" fill="#201332"/><path d="M650 1H899V161H600Z" fill="url(#hatch)"/>
+    <path d="M650 1L600 161" stroke="#7048ad" stroke-width="1"/>
+    <path d="M1 1h6v160H1Z" fill="#8f59ff"/>
+    <text x="25" y="25" fill="#bd99ff" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="12" font-weight="700" letter-spacing="2">CASE FILE / 02</text>
+    <text x="24" y="66" fill="#f4f0eb" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" letter-spacing="-1">Flood Detection</text>
+    <text x="25" y="93" fill="#f4f0eb" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" >Spatiotemporal flood intelligence</text>
+    <text x="25" y="116" fill="#c3b6d3" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" >Satellite imagery · terrain · predictive models</text>
+    <text x="25" y="143" fill="#c3a4ff" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="12" font-weight="700" >PYTORCH / SENTINEL / GEO DATA</text>
+    <path d="M639 40Q690 15 720 42T862 35" fill="none" stroke="#b58aff" opacity="0.22" stroke-width="1.5"/><path d="M639 52Q690 33 720 54T862 48" fill="none" stroke="#b58aff" opacity="0.30" stroke-width="1.5"/><path d="M639 64Q690 51 720 66T862 61" fill="none" stroke="#b58aff" opacity="0.38" stroke-width="1.5"/><path d="M639 76Q690 69 720 78T862 74" fill="none" stroke="#b58aff" opacity="0.46" stroke-width="1.5"/><path d="M639 88Q690 87 720 90T862 87" fill="none" stroke="#b58aff" opacity="0.54" stroke-width="1.5"/><path d="M639 100Q690 105 720 102T862 100" fill="none" stroke="#b58aff" opacity="0.62" stroke-width="1.5"/><path d="M639 112Q690 123 720 114T862 113" fill="none" stroke="#b58aff" opacity="0.70" stroke-width="1.5"/><path d="M651 126q30-55 58-47t55-17q19-17 39 5t50 39l-9 29H651Z" fill="#7c45d8" opacity=".66"/><path d="M651 126q30-55 58-47t55-17q19-17 39 5t50 39" stroke="#ddcdff" stroke-width="2" fill="none"/><circle cx="764" cy="62" r="6" fill="#f4f0eb"/>
+    <path d="M874 14h12v12m0-12-15 15" stroke="#c3a4ff" fill="none" stroke-width="1.5"/>
+    
+</svg>

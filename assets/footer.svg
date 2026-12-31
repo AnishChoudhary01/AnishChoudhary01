@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="72" viewBox="0 0 900 72" role="img" aria-labelledby="title desc">
+<title id="title">End of transmission</title><desc id="desc">A small violet crescent moon seal.</desc>
+<style>
+@media (prefers-reduced-motion: reduce) { .motion { display:none } }
+</style>
+<defs>
+ <pattern id="halftone" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.4" cy="1.4" r="0.9" fill="#09070e" opacity=".38"/></pattern>
+ <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#d3baff" opacity=".12" stroke-width="2"/></pattern>
+ <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a778ff"/><stop offset=".45" stop-color="#6834d4"/><stop offset="1" stop-color="#31117f"/></linearGradient>
+ <linearGradient id="panel"><stop stop-color="#0d0a12"/><stop offset="1" stop-color="#201335"/></linearGradient>
+</defs>
+<rect width="900" height="72" rx="4" fill="#0b0910"/><path d="M20 36H366M534 36H880" stroke="#523481" stroke-width="1"/>
+<circle cx="450" cy="36" r="24" fill="none" stroke="#7c4abd" stroke-dasharray="2 5"/>
+<path d="M454 18a19 19 0 1 0 16 27 20 20 0 0 1-16-27" fill="#c6a6ff"/>
+<g class="motion" transform="translate(450 36)"><circle cx="24" cy="0" r="2" fill="#f4f0eb"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/></circle></g>
+<text x="356" y="31" fill="#c3b6d3" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="10" font-weight="400" text-anchor="end" letter-spacing="2">END OF</text><text x="544" y="31" fill="#c3b6d3" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="10" font-weight="400" letter-spacing="2">TRANSMISSION</text>
+</svg>
