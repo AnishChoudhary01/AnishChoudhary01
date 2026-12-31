@@ -80,9 +80,10 @@ class ActivityTests(unittest.TestCase):
             self.assertTrue(doc.getroot().attrib["viewBox"])
             self.assertNotIn("<script",path.read_text())
         readme = (ROOT/"README.md").read_text()
-        for name in ("rooftop-hero","cyberrecon","flood","outreachos","stats","contributions","footer"):
-            self.assertIn(f"assets/{name}.svg",readme)
-            self.assertTrue((ROOT/"assets"/f"{name}.svg").is_file())
+        for name in ("violet-kaiju-banner.jpg", "cyberrecon.svg", "flood.svg",
+                     "outreachos.svg", "stats.svg", "contributions.svg", "footer.svg"):
+            self.assertIn(f"assets/{name}", readme)
+            self.assertTrue((ROOT / "assets" / name).is_file())
 
 
 if __name__=="__main__":

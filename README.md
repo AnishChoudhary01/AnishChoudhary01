@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/rooftop-hero.svg" alt="Anish Choudhary in ivory lettering over a rooftop beneath a purple moon." width="100%">
+  <img src="assets/violet-kaiju-banner.jpg" alt="A silhouetted kaiju fires a bright violet beam across the night sky." width="100%">
 </p>
 
 ## About Me
