@@ -37,12 +37,37 @@ class ActivityTests(unittest.TestCase):
         stats, graph = activity.render(data,"2026-01-01")
         ET.fromstring(stats)
         parsed = ET.fromstring(graph)
-        total = data["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+        calendar = data["contributionsCollection"]["contributionCalendar"]
+        total = calendar["totalContributions"]
         self.assertIn(f"{total:,} contributions",graph)
         self.assertIn("FOLLOWERS",stats)
-        self.assertIn("2025-01-05",graph)
-        self.assertEqual(371,len(parsed.findall(".//{http://www.w3.org/2000/svg}rect/{http://www.w3.org/2000/svg}title")))
-        self.assertIn("animateTransform",graph)
+        cells = parsed.findall(".//{*}rect[{*}title]")
+        expected = [f"{day['date']}: {day['contributionCount']} contribution(s)"
+                    for week in calendar["weeks"] for day in week["contributionDays"]]
+        self.assertEqual(expected, [cell.find("{*}title").text for cell in cells])
+
+        runs = parsed.findall(".//{*}animateTransform")
+        self.assertEqual(2, len(runs))
+        self.assertIn("prefers-reduced-motion: reduce", graph)
+        for run, band in zip(runs, (cells[:27 * 7], cells[27 * 7:])):
+            start_x, start_y = map(int, run.get("from").split())
+            end_x, end_y = map(int, run.get("to").split())
+            self.assertEqual(start_y, end_y)
+            self.assertLess(start_y, min(int(cell.get("y")) for cell in band))
+            self.assertEqual(start_x, int(band[0].get("x")) + 10)
+            self.assertEqual(end_x, int(band[-1].get("x")) + 10)
+
+    def test_single_week_has_stationary_courier(self):
+        data = fixture()
+        calendar = data["contributionsCollection"]["contributionCalendar"]
+        calendar["weeks"] = calendar["weeks"][:1]
+        calendar["totalContributions"] = sum(day["contributionCount"]
+                                             for day in calendar["weeks"][0]["contributionDays"])
+        _, graph = activity.render(data, "2026-01-01")
+        parsed = ET.fromstring(graph)
+        self.assertEqual(7, len(parsed.findall(".//{*}rect[{*}title]")))
+        self.assertEqual(1, len(parsed.findall(".//{*}use[@href='#lunar-courier']")))
+        self.assertIsNone(parsed.find(".//{*}animateTransform"))
 
     def test_invalid_data_rejected(self):
         data = fixture()

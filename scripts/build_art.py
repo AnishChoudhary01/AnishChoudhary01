@@ -1,7 +1,6 @@
-"""Build all original, self-contained Midnight Protocol SVG artwork."""
+"""Build the skills, project, and footer SVG artwork. The hero is edited in assets/hero.svg."""
 from pathlib import Path
 from xml.sax.saxutils import escape
-import random
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
@@ -38,64 +37,30 @@ def txt(x, y, value, size=16, color=INK, family=MONO, weight=400, extra=""):
     return f'<text x="{x}" y="{y}" fill="{color}" font-family="{family}" font-size="{size}" font-weight="{weight}" {extra}>{escape(value)}</text>'
 
 
-def skyline(seed, start, end, floor, color, lo, hi):
-    rng = random.Random(seed)
-    out = []
-    x = start
-    while x < end:
-        w = rng.randint(23, 59)
-        h = rng.randint(lo, hi)
-        y = floor-h
-        out.append(f'<path d="M{x} {floor}V{y+10}h{w//3}v-10h{w-w//3}V{floor}Z" fill="{color}"/>')
-        if rng.random() < .22:
-            out.append(f'<path d="M{x+w*.63} {y}v-21" stroke="{color}" stroke-width="3"/>')
-        for wy in range(y+19, floor-7, 13):
-            for wx in range(x+6, x+w-5, 10):
-                if rng.random() < .34:
-                    out.append(f'<rect x="{wx}" y="{wy}" width="3" height="5" fill="#d0b5ff" opacity=".24"/>')
-        x += w+4
-    return "".join(out)
+# The five phases are decorative markers for the Markdown skill headings.
+phases = [
+    ("waxing-crescent", "M21 6a10 10 0 0 1 0 20Q33 16 21 6Z"),
+    ("first-quarter", "M21 6a10 10 0 0 1 0 20Z"),
+    ("full-moon", "M21 6a10 10 0 1 1 0 20 10 10 0 1 1 0-20Z"),
+    ("last-quarter", "M21 6a10 10 0 0 0 0 20Z"),
+    ("waning-crescent", "M21 6a10 10 0 0 0 0 20Q9 16 21 6Z"),
+]
+for phase, lit_face in phases:
+    write(f"skills-{phase}.svg", f'''<svg xmlns="http://www.w3.org/2000/svg" width="42" height="32" viewBox="0 0 42 32">
+<defs>
+  <pattern id="ink-dots" width="2.5" height="2.5" patternUnits="userSpaceOnUse">
+    <circle cx=".8" cy=".8" r=".42" fill="#35233d"/>
+  </pattern>
+</defs>
+<path d="M5 .5h36.5V27L37 31.5H.5V5Z" fill="#130e18" stroke="#64476c"/>
+<path d="M1 23L14 3h17L9 31H1ZM31 30l10-13v9l-4 4Z" fill="#332039"/>
+<circle cx="21" cy="16" r="12.25" fill="#201427" stroke="#87608a" stroke-width=".65"/>
+<circle cx="21" cy="16" r="10" fill="#3c2747" stroke="#b994b5" stroke-width=".55"/>
+<path d="{lit_face}" fill="{INK}"/>
+<path d="{lit_face}" fill="url(#ink-dots)" opacity=".6"/>
+</svg>
+''')
 
-
-# Art is original: moon, angular skyline, halftone ink and an abstract lunar seal.
-rng = random.Random(23)
-craters = "".join(f'<ellipse cx="{rng.randrange(555,854)}" cy="{rng.randrange(8,325)}" rx="{rng.randrange(9,60)}" ry="{rng.randrange(3,20)}" transform="rotate({rng.randrange(-40,40)} 704 157)" fill="#210c4f" opacity="{rng.uniform(.12,.36):.2f}"/>' for _ in range(52))
-stars = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#f4f0eb" opacity=".55"/>' for x,y,r in [(474,42,1.5),(529,12,1),(838,32,1.7),(868,77,1.1),(505,100,1),(863,151,1.2),(475,141,1),(596,24,1)])
-hero = f'''
-<defs><clipPath id="lunar"><circle cx="698" cy="163" r="151"/></clipPath><clipPath id="scene"><path d="M515 0H900V350H437Z"/></clipPath></defs>
-<rect width="900" height="350" fill="{BG}"/>
-<g clip-path="url(#scene)">
-<rect x="421" width="479" height="350" fill="#100b1a"/><rect x="421" width="479" height="350" fill="url(#hatch)"/>
-{stars}
-<circle cx="698" cy="163" r="151" fill="url(#moon)"/>
-<g clip-path="url(#lunar)">{craters}<rect x="545" y="9" width="307" height="307" fill="url(#halftone)"/>
-<g class="motion" opacity=".55">
-<path d="M480 108l100-12 81 7 60-9 87 6 82-9 130 12v20l-113-9-109 17-110-10-110 7-98-7zM454 212l150-14 93 9 73-9 95 8 143-15v15l-120 22-114-5-135 11-110-8-75 9z" fill="#1b1037">
-<animateTransform attributeName="transform" type="translate" values="-30 0;30 0;-30 0" dur="20s" repeatCount="indefinite"/>
-</path></g></g>
-<circle cx="698" cy="163" r="158" fill="none" stroke="#a879ff" stroke-width="1" stroke-dasharray="2 7" opacity=".5"/>
-{skyline(14,445,924,313,"#211337",30,116)}
-{skyline(9,477,924,342,"#0a080d",45,145)}
-<path d="M802 350V252l67-56 31 20v134ZM432 350l115-71 109 30 142-25 102 42v24Z" fill="#070609"/>
-<path d="M437 349l110-70 109 30 142-25 102 42" fill="none" stroke="#9b73db" opacity=".53" stroke-width="2"/>
-<g class="motion"><path d="M519 42l31 12" stroke="#ded0ff" stroke-width="1.5" stroke-linecap="round" opacity="0">
-<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.55;.62;.73;1" dur="12s" repeatCount="indefinite"/>
-<animateTransform attributeName="transform" type="translate" values="0 0;0 0;56 21;130 48;130 48" keyTimes="0;.55;.62;.73;1" dur="12s" repeatCount="indefinite"/>
-</path></g>
-</g>
-<path d="M0 0H518L438 350H0Z" fill="#0b0910"/>
-<path d="M518 0L438 350" stroke="#955fff" stroke-width="2"/>
-<path d="M506 0L426 350" stroke="#302042" stroke-width="1"/>
-<path d="M22 22h17M22 22v17M878 22h-17M878 22v17M22 328h17M22 328v-17M878 328h-17M878 328v-17" stroke="#ac85ff" stroke-width="1.5" fill="none"/>
-<g transform="translate(40 44)"><circle cx="14" cy="14" r="13" fill="none" stroke="#ad88ff"/><path d="M17 3a11 11 0 1 0 8 16A12 12 0 0 1 17 3" fill="#ad88ff"/>{txt(37,19,"MIDNIGHT PROTOCOL",15,VIOLET,MONO,700,'letter-spacing="2"')}</g>
-{txt(38,145,"ANISH",78,INK,SANS,900,'letter-spacing="-3"')}
-{txt(38,210,"CHOUDHARY",54,INK,SANS,900,'letter-spacing="-2.1"')}
-<path d="M40 230H383" stroke="#7143c8" stroke-width="2"/>
-{txt(40,258,"SOFTWARE ENGINEERING",17,INK,MONO,700,'letter-spacing="1"')}
-{txt(40,283,"BACKEND SYSTEMS / APPLIED AI",15,MUTED,MONO,400)}
-{txt(40,320,"Building systems after dark.",15,"#b58eff",MONO)}
-'''
-write("hero.svg",svg(900,350,"Anish Choudhary — Midnight Protocol","Original violet moon, dark city skyline, drifting clouds and monochrome typography.",hero))
 
 # Three original editorial cards with project-specific technical illustrations.
 projects = [

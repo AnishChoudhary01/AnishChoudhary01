@@ -25,6 +25,31 @@ query($login: String!) {
 """
 PALETTE = ["#1d1727", "#3d235e", "#6537a5", "#9260e5", "#d8baff"]
 MONO = "ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace"
+INK = "#f4f0eb"
+PLUM = "#bfa1cd"
+COURIER = """<defs>
+  <g id="lunar-courier" stroke-linejoin="round">
+    <path d="M-24-5q10-4 25-3l26-1-5 5-39 3Z" fill="#442750" stroke="#b893ce" stroke-width="1.3"/>
+    <path d="M-27-2h10m-14 3h17" stroke="#8c639f" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M-7-20 7-21l7 8-6 7H-9l-3-7Z" fill="#d9c3e2" stroke="#17101e" stroke-width="1.7"/>
+    <path d="M-4-11l-4 5h-6l-1-3 7-6m13 4 6 4h8l1-3-9-5" fill="#f4f0eb" stroke="#17101e" stroke-width="1.4"/>
+    <path d="M-5-19q-8 4-19-1l3 5-5 2q11 4 21-1Z" fill="#a06bb3" stroke="#23152a" stroke-width="1.2"/>
+    <ellipse cx="1" cy="-28" rx="13" ry="12" fill="#f4f0eb" stroke="#17101e" stroke-width="1.8"/>
+    <path d="M1-37q8 0 11 7-1 9-12 10-4-4-4-8 0-5 5-9Z" fill="#3e2850"/>
+    <path d="M2-34q4 0 6 4" fill="none" stroke="#d9b8e7" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-9-31l3-2m-4 7h2" stroke="#9b719e" stroke-width="1" stroke-linecap="round"/>
+  </g>
+</defs>"""
+COURIER_MOTION = """<style>
+  @media (prefers-reduced-motion: reduce) { .motion { display: none } }
+  @media (prefers-reduced-motion: no-preference) {
+    .docked-courier { animation: dock-courier 4.8s linear both }
+  }
+  @keyframes dock-courier {
+    0%, 95% { opacity: 0 }
+    100% { opacity: 1 }
+  }
+</style>"""
 
 
 def fetch(login, token):
@@ -50,20 +75,40 @@ def text(x,y,label,size=13,color="#c3b6d3",weight=400,extra=""):
 def shell(height,title,desc,body):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{height}" viewBox="0 0 900 {height}" role="img" aria-labelledby="title desc">
 <title id="title">{escape(title)}</title><desc id="desc">{escape(desc)}</desc>
-<style>@media(prefers-reduced-motion:reduce){{.motion{{display:none}}}}</style>
-<rect x="1" y="1" width="898" height="{height-2}" rx="5" fill="#0b0910" stroke="#513777"/>
+<rect x="1" y="1" width="898" height="{height-2}" fill="#100d14" stroke="#59445c"/>
 {body}
 </svg>'''
 
 
 def pending():
-    def one(label, height):
-        return shell(height,label,"Awaiting first data sync. No statistics are shown.",
-            text(24,34,label,15,"#bd99ff",700,'letter-spacing="2"')+
-            text(24,height//2+15,"AWAITING FIRST SYNC",25,"#f4f0eb",700)+
-            text(24,height-20,"Run the Midnight Protocol activity workflow to fetch real GitHub data.",13)+
-            '<g opacity=".7"><circle cx="821" cy="63" r="27" fill="none" stroke="#7143c8" stroke-dasharray="3 5"/><path d="M825 44a20 20 0 1 0 16 28 21 21 0 0 1-16-28" fill="#bd99ff"/></g>')
-    return one("ACTIVITY INTELLIGENCE",138), one("CONTRIBUTION SIGNAL",165)
+    def panel(label):
+        return shell(142, label, "Awaiting first data sync. No statistics are shown.",
+                     text(28, 43, label, 28, PLUM, 700)
+                     + '<path d="M28 64H872" stroke="#57405a"/>'
+                     + text(28, 112, "AWAITING FIRST SYNC", 31, INK, 700))
+
+    return panel("GitHub statistics"), panel("Contribution calendar")
+
+
+def courier_tracks(tracks):
+    parts = [COURIER]
+    for start_x, end_x, y in tracks:
+        parts.append(f'<path d="M{start_x-14} {y}H{end_x+14}" stroke="#76577d" stroke-width="1.4"/>')
+
+    start_x, end_x, y = tracks[-1]
+    moving = end_x > start_x
+    docked_class = ' class="docked-courier"' if moving else ""
+    parts.append(f'<use{docked_class} href="#lunar-courier" transform="translate({end_x} {y})"/>')
+    if moving:
+        parts.append(COURIER_MOTION)
+        timings = [(0, 4.8)] if len(tracks) == 1 else [(0, 2.3), (2.5, 2.3)]
+        for (start_x, end_x, y), (begin, duration) in zip(tracks, timings):
+            parts.append(f'<g class="motion" opacity="0" transform="translate({start_x} {y})">'
+                         '<use href="#lunar-courier"/>'
+                         f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.09;.94;1" begin="{begin}s" dur="{duration}s"/>'
+                         f'<animateTransform attributeName="transform" type="translate" from="{start_x} {y}" to="{end_x} {y}" begin="{begin}s" dur="{duration}s"/>'
+                         '</g>')
+    return parts
 
 
 def render(user, updated):
@@ -91,57 +136,73 @@ def render(user, updated):
     ]
     if any(not isinstance(n,int) or n<0 for _,n in values):
         raise ValueError("Unexpected statistic")
-    elements = [text(24,27,"ACTIVITY INTELLIGENCE",13,"#bd99ff",700,'letter-spacing="2"'),
-        text(876,27,"SYNC "+updated,12,"#c3b6d3",400,'text-anchor="end"')]
-    for i,(label,value) in enumerate(values):
-        x = 24+i*218
-        elements += [text(x,80,f"{value:,}",35,"#f4f0eb",700),
-                     text(x,106,label,12,"#bd99ff",700)]
-        if i: elements.append(f'<path d="M{x-14} 46v68" stroke="#39264f"/>')
-    elements.append(text(24,135,f"Calendar: {start.isoformat()} to {end.isoformat()} · GitHub-visible counts",12))
-    stats = shell(151,"Activity intelligence", "; ".join(f"{k}: {v:,}" for k,v in values)+f". Updated {updated}.", "".join(elements))
+    elements = [text(28, 41, "GitHub statistics", 28, INK, 700),
+                text(872, 41, f"Updated {updated} UTC", 24, PLUM, extra='text-anchor="end"'),
+                '<path d="M28 59H872M28 171H872" stroke="#57405a"/>']
+    for i, (label, value) in enumerate(values):
+        x = 28 + (i % 2) * 446
+        baseline = 115 + (i // 2) * 112
+        elements += [text(x, baseline, f"{value:,}", 50, INK, 700),
+                     text(x, baseline + 36, label, 26, PLUM, 700)]
+    stats = shell(278, "GitHub statistics",
+                  "; ".join(f"{label}: {value:,}" for label, value in values) + f". Updated {updated}.",
+                  "".join(elements))
 
-    cell = 12
-    step = 15
-    x0 = 60
-    y0 = 66
+    cell = 20
+    column_pitch = 28
+    row_pitch = 24
+    x0 = 106
+    band_pitch = 266
+    # Long ranges wrap once so individual days are still visible at phone widths.
+    band_width = (len(weeks) + 1) // 2 if len(weeks) > 27 else len(weeks)
     positive = sorted(n for n in counts if n > 0)
     # Quartile-based levels avoid arbitrary inflated values, with equal counts kept equal.
     thresholds = [positive[(len(positive)-1)*k//4] for k in (1,2,3)] if positive else [0,0,0]
     def level(n):
         return 0 if n == 0 else 1 + sum(n>t for t in thresholds)
-    graph = [text(24,27,"CONTRIBUTION SIGNAL",13,"#bd99ff",700,'letter-spacing="2"')]
-    for r,day in [(1,"Mon"),(3,"Wed"),(5,"Fri")]:
-        graph.append(text(24,y0+r*step+10,day,11))
-    prev_month = None
-    last_label_x = -100
-    for w,week in enumerate(weeks):
-        x = x0+w*step
-        for day in week["contributionDays"]:
-            d = dt.date.fromisoformat(day["date"])
-            month = (d.year,d.month)
-            if month != prev_month:
-                if x-last_label_x >= 44:
-                    graph.append(text(x,53,d.strftime("%b"),11))
+    graph = [text(28, 36, "Contribution calendar", 26, INK, 700),
+             text(872, 36, f"{start} to {end}", 23, PLUM, extra='text-anchor="end"')]
+    tracks = []
+    for band, offset in enumerate(range(0, len(weeks), band_width)):
+        band_weeks = weeks[offset:offset + band_width]
+        track_y = 93 + band * band_pitch
+        y0 = track_y + 43
+        tracks.append((x0 + cell // 2, x0 + (len(band_weeks) - 1) * column_pitch + cell // 2, track_y))
+        for row, label in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
+            graph.append(text(28, y0 + row * row_pitch + 17, label, 23))
+
+        previous_month = None
+        last_label_x = -100
+        for column, week in enumerate(band_weeks):
+            x = x0 + column * column_pitch
+            for day in week["contributionDays"]:
+                date = dt.date.fromisoformat(day["date"])
+                month = (date.year, date.month)
+                if month != previous_month and x - last_label_x >= 62:
+                    graph.append(text(x, y0 - 11, date.strftime("%b"), 23))
+                    previous_month = month
                     last_label_x = x
-                prev_month = month
-            r = day["weekday"]
-            if not isinstance(r,int) or not 0 <= r <= 6 or r != (d.weekday()+1)%7:
-                raise ValueError("Invalid day of week")
-            n = day["contributionCount"]
-            graph.append(f'<rect x="{x}" y="{y0+step*r}" width="{cell}" height="{cell}" rx="2" fill="{PALETTE[level(n)]}"><title>{d.isoformat()}: {n} contribution(s)</title></rect>')
-    # An animated scanning line travels BELOW the actual grid; it never obscures or changes counts.
-    last_x = x0+(len(weeks)-1)*step
-    distance = last_x-x0
-    graph.append(f'<path d="M{x0} 183H{last_x+cell}" stroke="#382452" stroke-width="2"/>')
-    if distance:
-        graph.append(f'<g class="motion"><circle cx="{x0+6}" cy="183" r="3" fill="#d8baff"><animateTransform attributeName="transform" type="translate" values="0 0;{distance} 0;0 0" dur="15s" repeatCount="indefinite"/></circle></g>')
-    graph.append(text(24,210,f"{total:,} contributions · {active:,} active days",12,"#f4f0eb"))
-    graph.append(text(685,210,"Less",11))
-    for i,color in enumerate(PALETTE):
-        graph.append(f'<rect x="{725+i*16}" y="200" width="12" height="12" rx="2" fill="{color}"/>')
-    graph.append(text(814,210,"More",11))
-    contribution = shell(227,"Contribution signal",f"GitHub contribution calendar, {start} to {end}, {total:,} contributions. Animated scanner below the graph.", "".join(graph))
+
+                row = day["weekday"]
+                if not isinstance(row, int) or not 0 <= row <= 6 or row != (date.weekday() + 1) % 7:
+                    raise ValueError("Invalid day of week")
+                count = day["contributionCount"]
+                y = y0 + row_pitch * row
+                graph.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{PALETTE[level(count)]}"><title>{date}: {count} contribution(s)</title></rect>')
+
+    graph.extend(courier_tracks(tracks))
+    footer = tracks[-1][2] + 251
+    graph += [f'<path d="M28 {footer-24}H872" stroke="#57405a"/>',
+              text(28, footer + 11, f"{total:,} contributions · {active:,} active days", 23, INK),
+              text(618, footer + 11, "Less", 21)]
+    for i, color in enumerate(PALETTE):
+        graph.append(f'<rect x="{682+i*22}" y="{footer-5}" width="18" height="18" rx="2" fill="{color}"/>')
+    graph.append(text(801, footer + 11, "More", 21))
+    courier_description = ("A lunar courier travels above the calendar cells." if len(weeks) > 1
+                           else "A lunar courier rests above the calendar cells.")
+    contribution = shell(footer + 37, "Contribution calendar",
+                         f"GitHub contributions from {start} to {end}: {total:,} contributions. "
+                         + courier_description, "".join(graph))
     return stats, contribution
 
 
