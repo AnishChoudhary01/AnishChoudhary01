@@ -1,4 +1,4 @@
-"""Build the skills, project, and footer SVGs. Edit the banner in assets/moon-knight-hero.svg."""
+"""Build the skills, project, and footer SVGs. Edit the banner in assets/rooftop-hero.svg."""
 from pathlib import Path
 from xml.sax.saxutils import escape
 

@@ -46,18 +46,18 @@ class ActivityTests(unittest.TestCase):
                     for week in calendar["weeks"] for day in week["contributionDays"]]
         self.assertEqual(expected, [cell.find("{*}title").text for cell in cells])
 
-        runs = parsed.findall(".//{*}animateTransform")
-        self.assertEqual(2, len(runs))
+        self.assertEqual(len(calendar["weeks"]), len({cell.get("x") for cell in cells}))
+        self.assertEqual(7, len({cell.get("y") for cell in cells}))
+        scanner = parsed.find(".//{*}g[@class='motion']/{*}circle")
+        self.assertIsNotNone(scanner)
+        self.assertGreater(int(scanner.get("cy")), max(int(cell.get("y")) + int(cell.get("height"))
+                                                       for cell in cells))
+        run = scanner.find("{*}animateTransform")
+        distance = int(cells[-1].get("x")) - int(cells[0].get("x"))
+        self.assertEqual(f"0 0;{distance} 0;0 0", run.get("values"))
         self.assertIn("prefers-reduced-motion: reduce", graph)
-        for run, band in zip(runs, (cells[:27 * 7], cells[27 * 7:])):
-            start_x, start_y = map(int, run.get("from").split())
-            end_x, end_y = map(int, run.get("to").split())
-            self.assertEqual(start_y, end_y)
-            self.assertLess(start_y, min(int(cell.get("y")) for cell in band))
-            self.assertEqual(start_x, int(band[0].get("x")) + 10)
-            self.assertEqual(end_x, int(band[-1].get("x")) + 10)
 
-    def test_single_week_has_stationary_courier(self):
+    def test_single_week_has_no_scanner_animation(self):
         data = fixture()
         calendar = data["contributionsCollection"]["contributionCalendar"]
         calendar["weeks"] = calendar["weeks"][:1]
@@ -66,7 +66,6 @@ class ActivityTests(unittest.TestCase):
         _, graph = activity.render(data, "2026-01-01")
         parsed = ET.fromstring(graph)
         self.assertEqual(7, len(parsed.findall(".//{*}rect[{*}title]")))
-        self.assertEqual(1, len(parsed.findall(".//{*}use[@href='#lunar-courier']")))
         self.assertIsNone(parsed.find(".//{*}animateTransform"))
 
     def test_invalid_data_rejected(self):
@@ -81,7 +80,7 @@ class ActivityTests(unittest.TestCase):
             self.assertTrue(doc.getroot().attrib["viewBox"])
             self.assertNotIn("<script",path.read_text())
         readme = (ROOT/"README.md").read_text()
-        for name in ("moon-knight-hero","cyberrecon","flood","outreachos","stats","contributions","footer"):
+        for name in ("rooftop-hero","cyberrecon","flood","outreachos","stats","contributions","footer"):
             self.assertIn(f"assets/{name}.svg",readme)
             self.assertTrue((ROOT/"assets"/f"{name}.svg").is_file())
 

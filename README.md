@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/moon-knight-hero.svg" alt="Anish Choudhary above a Moon Knight illustration in black, white, and purple." width="100%">
+  <img src="assets/rooftop-hero.svg" alt="Anish Choudhary in ivory lettering over a rooftop beneath a purple moon." width="100%">
 </p>
 
 ## About Me
@@ -42,7 +42,7 @@ LLMs, RAG, MCP, A2A, Google&nbsp;ADK, CrewAI
 
 <a href="https://github.com/AnishChoudhary01?tab=repositories"><img src="assets/stats.svg" alt="GitHub activity statistics, refreshed daily from GitHub. No values displayed before the first successful sync." width="100%"></a>
 
-<a href="https://github.com/AnishChoudhary01"><img src="assets/contributions.svg" alt="GitHub contribution calendar with a lunar courier traveling above the calendar cells." width="100%"></a>
+<a href="https://github.com/AnishChoudhary01"><img src="assets/contributions.svg" alt="Single-row GitHub contribution calendar with a violet scanner below the grid." width="100%"></a>
 
 <sub>Source: GitHub GraphQL API. The contribution calendar covers the range returned by GitHub; statistics refresh daily.</sub>
 
