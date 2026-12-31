@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg" alt="Anish Choudhary above a Moon Knight illustration in black, white, and purple." width="100%">
+  <img src="assets/moon-knight-hero.svg" alt="Anish Choudhary above a Moon Knight illustration in black, white, and purple." width="100%">
 </p>
 
 ## About Me
