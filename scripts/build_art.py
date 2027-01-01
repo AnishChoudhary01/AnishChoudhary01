@@ -1,4 +1,4 @@
-"""Build the skills, project, and footer SVGs."""
+"""Build the project and footer SVGs."""
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -35,31 +35,6 @@ def write(name, body):
 
 def txt(x, y, value, size=16, color=INK, family=MONO, weight=400, extra=""):
     return f'<text x="{x}" y="{y}" fill="{color}" font-family="{family}" font-size="{size}" font-weight="{weight}" {extra}>{escape(value)}</text>'
-
-
-# The five phases are decorative markers for the Markdown skill headings.
-phases = [
-    ("waxing-crescent", "M21 6a10 10 0 0 1 0 20Q33 16 21 6Z"),
-    ("first-quarter", "M21 6a10 10 0 0 1 0 20Z"),
-    ("full-moon", "M21 6a10 10 0 1 1 0 20 10 10 0 1 1 0-20Z"),
-    ("last-quarter", "M21 6a10 10 0 0 0 0 20Z"),
-    ("waning-crescent", "M21 6a10 10 0 0 0 0 20Q9 16 21 6Z"),
-]
-for phase, lit_face in phases:
-    write(f"skills-{phase}.svg", f'''<svg xmlns="http://www.w3.org/2000/svg" width="42" height="32" viewBox="0 0 42 32">
-<defs>
-  <pattern id="ink-dots" width="2.5" height="2.5" patternUnits="userSpaceOnUse">
-    <circle cx=".8" cy=".8" r=".42" fill="#35233d"/>
-  </pattern>
-</defs>
-<path d="M5 .5h36.5V27L37 31.5H.5V5Z" fill="#130e18" stroke="#64476c"/>
-<path d="M1 23L14 3h17L9 31H1ZM31 30l10-13v9l-4 4Z" fill="#332039"/>
-<circle cx="21" cy="16" r="12.25" fill="#201427" stroke="#87608a" stroke-width=".65"/>
-<circle cx="21" cy="16" r="10" fill="#3c2747" stroke="#b994b5" stroke-width=".55"/>
-<path d="{lit_face}" fill="{INK}"/>
-<path d="{lit_face}" fill="url(#ink-dots)" opacity=".6"/>
-</svg>
-''')
 
 
 # Three original editorial cards with project-specific technical illustrations.

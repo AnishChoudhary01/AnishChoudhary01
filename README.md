@@ -10,25 +10,54 @@ I'm currently focusing on **Java, backend engineering, distributed systems funda
 
 ## Technical Arsenal
 
-### <img src="assets/skills-waxing-crescent.svg" width="42" height="32" alt=""> &nbsp;Languages
+### Languages
 
-Java, Python, JavaScript, SQL
+<p>
+  <img src="assets/skills/java.svg" alt="Java" width="76" height="56">
+  <img src="assets/skills/python.svg" alt="Python" width="76" height="56">
+  <img src="assets/skills/javascript.svg" alt="JavaScript" width="76" height="56">
+  <img src="assets/skills/sql.svg" alt="SQL" width="76" height="56">
+</p>
 
-### <img src="assets/skills-first-quarter.svg" width="42" height="32" alt=""> &nbsp;Backend & web
+### Backend & web
 
-FastAPI, Node.js, REST&nbsp;APIs, React
+<p>
+  <img src="assets/skills/fastapi.svg" alt="FastAPI" width="76" height="56">
+  <img src="assets/skills/nodedotjs.svg" alt="Node.js" width="76" height="56">
+  <img src="assets/skills/rest.svg" alt="REST APIs" width="76" height="56">
+  <img src="assets/skills/react.svg" alt="React" width="76" height="56">
+</p>
 
-### <img src="assets/skills-full-moon.svg" width="42" height="32" alt=""> &nbsp;Data & infrastructure
+### Data & infrastructure
 
-PostgreSQL, MySQL, MongoDB, Redis, BullMQ, ChromaDB
+<p>
+  <img src="assets/skills/postgresql.svg" alt="PostgreSQL" width="76" height="56">
+  <img src="assets/skills/mysql.svg" alt="MySQL" width="76" height="56">
+  <img src="assets/skills/mongodb.svg" alt="MongoDB" width="76" height="56">
+  <img src="assets/skills/redis.svg" alt="Redis" width="76" height="56">
+  <img src="assets/skills/bullmq.svg" alt="BullMQ" width="76" height="56">
+  <img src="assets/skills/chromadb.svg" alt="ChromaDB" width="76" height="56">
+</p>
 
-### <img src="assets/skills-last-quarter.svg" width="42" height="32" alt=""> &nbsp;Applied AI
+### Applied AI
 
-PyTorch, Scikit-learn, OpenCV, Sentence&nbsp;Transformers
+<p>
+  <img src="assets/skills/pytorch.svg" alt="PyTorch" width="76" height="56">
+  <img src="assets/skills/scikitlearn.svg" alt="Scikit-learn" width="76" height="56">
+  <img src="assets/skills/opencv.svg" alt="OpenCV" width="76" height="56">
+  <img src="assets/skills/sentencetransformers.svg" alt="Sentence Transformers" width="76" height="56">
+</p>
 
-### <img src="assets/skills-waning-crescent.svg" width="42" height="32" alt=""> &nbsp;Agentic systems
+### Agentic systems
 
-LLMs, RAG, MCP, A2A, Google&nbsp;ADK, CrewAI
+<p>
+  <img src="assets/skills/llms.svg" alt="LLMs" width="76" height="56">
+  <img src="assets/skills/rag.svg" alt="RAG" width="76" height="56">
+  <img src="assets/skills/modelcontextprotocol.svg" alt="MCP" width="76" height="56">
+  <img src="assets/skills/a2a.svg" alt="A2A" width="76" height="56">
+  <img src="assets/skills/googleadk.svg" alt="Google ADK" width="76" height="56">
+  <img src="assets/skills/crewai.svg" alt="CrewAI" width="76" height="56">
+</p>
 
 ## GitHub Activity
 
