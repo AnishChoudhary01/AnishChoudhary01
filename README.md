@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/violet-kaiju-banner.jpg" alt="A silhouetted kaiju fires a bright violet beam across the night sky." width="100%">
+  <img src="assets/violet-kaiju-banner.jpg" alt="A silhouetted kaiju fires a bright violet beam across the night sky." width="80%">
 </p>
 
 ## About Me
