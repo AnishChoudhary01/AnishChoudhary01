@@ -10,53 +10,60 @@ I'm currently focusing on **Java, backend engineering, distributed systems funda
 
 ## Technical Arsenal
 
-### Languages
-
 <p>
-  <img src="assets/skills/java.svg" alt="Java" width="76" height="56">
-  <img src="assets/skills/python.svg" alt="Python" width="76" height="56">
-  <img src="assets/skills/javascript.svg" alt="JavaScript" width="76" height="56">
-  <img src="assets/skills/sql.svg" alt="SQL" width="76" height="56">
+  <strong>Languages</strong><br>
+  <img src="assets/skills/java.svg" alt="Java" width="64" height="62">
+  <img src="assets/skills/python.svg" alt="Python" width="64" height="62">
+  <img src="assets/skills/javascript.svg" alt="JavaScript" width="64" height="62">
+  <img src="assets/skills/typescript.svg" alt="TypeScript" width="64" height="62">
+  <img src="assets/skills/sql.svg" alt="SQL" width="64" height="62">
 </p>
 
-### Backend & web
-
 <p>
-  <img src="assets/skills/fastapi.svg" alt="FastAPI" width="76" height="56">
-  <img src="assets/skills/nodedotjs.svg" alt="Node.js" width="76" height="56">
-  <img src="assets/skills/rest.svg" alt="REST APIs" width="76" height="56">
-  <img src="assets/skills/react.svg" alt="React" width="76" height="56">
+  <strong>Backend &amp; Web</strong><br>
+  <img src="assets/skills/fastapi.svg" alt="FastAPI" width="64" height="62">
+  <img src="assets/skills/nodedotjs.svg" alt="Node.js" width="64" height="62">
+  <img src="assets/skills/react.svg" alt="React" width="64" height="62">
+  <img src="assets/skills/rest.svg" alt="REST APIs" width="64" height="62">
 </p>
 
-### Data & infrastructure
-
 <p>
-  <img src="assets/skills/postgresql.svg" alt="PostgreSQL" width="76" height="56">
-  <img src="assets/skills/mysql.svg" alt="MySQL" width="76" height="56">
-  <img src="assets/skills/mongodb.svg" alt="MongoDB" width="76" height="56">
-  <img src="assets/skills/redis.svg" alt="Redis" width="76" height="56">
-  <img src="assets/skills/bullmq.svg" alt="BullMQ" width="76" height="56">
-  <img src="assets/skills/chromadb.svg" alt="ChromaDB" width="76" height="56">
+  <strong>Databases &amp; Infrastructure</strong><br>
+  <img src="assets/skills/postgresql.svg" alt="PostgreSQL" width="64" height="62">
+  <img src="assets/skills/mysql.svg" alt="MySQL" width="64" height="62">
+  <img src="assets/skills/mongodb.svg" alt="MongoDB" width="64" height="62">
+  <img src="assets/skills/redis.svg" alt="Redis" width="64" height="62">
+  <img src="assets/skills/bullmq.svg" alt="BullMQ" width="64" height="62">
+  <img src="assets/skills/chromadb.svg" alt="ChromaDB" width="64" height="62">
+  <img src="assets/skills/elasticsearch.svg" alt="Elasticsearch" width="64" height="62">
 </p>
 
-### Applied AI
-
 <p>
-  <img src="assets/skills/pytorch.svg" alt="PyTorch" width="76" height="56">
-  <img src="assets/skills/scikitlearn.svg" alt="Scikit-learn" width="76" height="56">
-  <img src="assets/skills/opencv.svg" alt="OpenCV" width="76" height="56">
-  <img src="assets/skills/sentencetransformers.svg" alt="Sentence Transformers" width="76" height="56">
+  <strong>ML &amp; Data Science</strong><br>
+  <img src="assets/skills/pytorch.svg" alt="PyTorch" width="64" height="62">
+  <img src="assets/skills/scikitlearn.svg" alt="Scikit-learn" width="64" height="62">
+  <img src="assets/skills/numpy.svg" alt="NumPy" width="64" height="62">
+  <img src="assets/skills/pandas.svg" alt="Pandas" width="64" height="62">
+  <img src="assets/skills/opencv.svg" alt="OpenCV" width="64" height="62">
 </p>
 
-### Agentic systems
+<p>
+  <strong>Generative &amp; Agentic AI</strong><br>
+  <img src="assets/skills/llms.svg" alt="LLMs" width="64" height="62">
+  <img src="assets/skills/rag.svg" alt="RAG" width="64" height="62">
+  <img src="assets/skills/modelcontextprotocol.svg" alt="MCP" width="64" height="62">
+  <img src="assets/skills/a2a.svg" alt="A2A" width="64" height="62">
+  <img src="assets/skills/googleadk.svg" alt="Google ADK" width="64" height="62">
+  <img src="assets/skills/crewai.svg" alt="CrewAI" width="64" height="62">
+  <img src="assets/skills/sentencetransformers.svg" alt="Sentence Transformers" width="64" height="62">
+</p>
 
 <p>
-  <img src="assets/skills/llms.svg" alt="LLMs" width="76" height="56">
-  <img src="assets/skills/rag.svg" alt="RAG" width="76" height="56">
-  <img src="assets/skills/modelcontextprotocol.svg" alt="MCP" width="76" height="56">
-  <img src="assets/skills/a2a.svg" alt="A2A" width="76" height="56">
-  <img src="assets/skills/googleadk.svg" alt="Google ADK" width="76" height="56">
-  <img src="assets/skills/crewai.svg" alt="CrewAI" width="76" height="56">
+  <strong>Developer Tools</strong><br>
+  <img src="assets/skills/git.svg" alt="Git" width="64" height="62">
+  <img src="assets/skills/github.svg" alt="GitHub" width="64" height="62">
+  <img src="assets/skills/docker.svg" alt="Docker" width="64" height="62">
+  <img src="assets/skills/jupyter.svg" alt="Jupyter" width="64" height="62">
 </p>
 
 ## GitHub Activity

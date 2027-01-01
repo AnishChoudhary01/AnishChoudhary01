@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="76" height="56" viewBox="0 0 76 56" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="62" viewBox="0 0 64 62" role="img" aria-labelledby="title">
   <title id="title">RAG</title>
   <desc>Typographic abbreviation for an unbranded technical concept.</desc>
   <g text-anchor="middle" font-family="Arial, Helvetica, sans-serif">
-    <text x="38" y="22" fill="#897093" stroke="#39293f" stroke-width=".18" paint-order="stroke" font-size="19" font-weight="800" letter-spacing="1.15">RAG</text>
-    <g fill="#887394" font-size="12.5" font-weight="600"><text x="38" y="43">RAG</text></g>
+    <text x="32" y="24" fill="#8d60a5" stroke="#422650" stroke-width=".18" paint-order="stroke" font-size="19" font-weight="800" letter-spacing="1.15">RAG</text>
+    <g fill="#8b6e9c" font-size="12.5" font-weight="600"><text x="32" y="47">RAG</text></g>
   </g>
 </svg>
