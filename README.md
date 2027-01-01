@@ -68,8 +68,8 @@ I'm currently focusing on **Java, backend engineering, distributed systems funda
 
 ## GitHub Activity
 
-<a href="https://github.com/AnishChoudhary01?tab=repositories"><img src="assets/stats.svg" alt="GitHub activity statistics, refreshed daily from GitHub. No values displayed before the first successful sync." width="100%"></a>
+<a href="https://github.com/AnishChoudhary01"><img src="assets/streak.svg" alt="GitHub total contributions, current streak, and longest streak with their date ranges." width="100%"></a>
 
-<a href="https://github.com/AnishChoudhary01"><img src="assets/contributions.svg" alt="Single-row GitHub contribution calendar with a violet scanner below the grid." width="100%"></a>
+<a href="https://github.com/AnishChoudhary01?tab=repositories"><img src="assets/languages.svg" alt="Most used languages by GitHub's detected bytes in owned public repositories, excluding forks." width="100%"></a>
 
-<sub>Source: GitHub GraphQL API. The contribution calendar covers the range returned by GitHub; statistics refresh daily.</sub>
+<a href="https://github.com/AnishChoudhary01"><img src="assets/contributions.svg" alt="Violet GitHub contribution calendar with an animated lunar courier above the grid." width="100%"></a>
