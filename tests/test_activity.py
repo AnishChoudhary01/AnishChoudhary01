@@ -2,7 +2,6 @@ import datetime as dt
 import importlib.util
 from pathlib import Path
 import unittest
-from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,7 +33,7 @@ class ActivityTests(unittest.TestCase):
 
     def test_real_values_from_input(self):
         data = fixture()
-        streak, languages, graph = activity.render(data, "2026-01-10", {"Python": 3, "Java": 1})
+        streak, graph = activity.render(data, "2026-01-10")
         summary = ET.fromstring(streak).findtext("{*}desc")
         parsed = ET.fromstring(graph)
         calendar = data["contributionsCollection"]["contributionCalendar"]
@@ -43,7 +42,6 @@ class ActivityTests(unittest.TestCase):
         self.assertIn(f"Total Contributions: {total:,}", summary)
         self.assertIn("Current Streak:", summary)
         self.assertIn("Longest Streak:", summary)
-        self.assertIn("Python: 75.0%; Java: 25.0%", languages)
         cells = parsed.findall(".//{*}rect[{*}title]")
         expected = [f"{day['date']}: {day['contributionCount']} contribution(s)"
                     for week in calendar["weeks"] for day in week["contributionDays"]]
@@ -67,7 +65,7 @@ class ActivityTests(unittest.TestCase):
         calendar["weeks"] = calendar["weeks"][:1]
         calendar["totalContributions"] = sum(day["contributionCount"]
                                              for day in calendar["weeks"][0]["contributionDays"])
-        _, _, graph = activity.render(data, "2025-01-11", {})
+        _, graph = activity.render(data, "2025-01-11")
         parsed = ET.fromstring(graph)
         self.assertEqual(7, len(parsed.findall(".//{*}rect[{*}title]")))
         self.assertIsNotNone(parsed.find(".//{*}use[@href='#lunar-courier']"))
@@ -84,42 +82,22 @@ class ActivityTests(unittest.TestCase):
         self.assertEqual((None, longest), activity.streaks(dates, counts, tomorrow))
         self.assertEqual((None, None), activity.streaks(dates, [0] * len(dates), tomorrow))
 
-    def test_languages_budget_other_from_actual_bytes(self):
-        data = {"Jupyter Notebook": 982, **{f"Language {i}": 2 for i in range(9)}}
-        root = ET.fromstring(activity.render_languages(data))
-        summary = root.findtext("{*}desc")
-        self.assertIn("Jupyter Notebook: 98.2%", summary)
-        self.assertIn("Other: 0.8%", summary)
-        segments = root.findall(".//{*}rect[@class='language-segment']")
-        self.assertEqual(7, len(segments))
-        self.assertAlmostEqual(844, sum(float(segment.get("width")) for segment in segments), places=4)
-        self.assertIn("No language data available", activity.render_languages({}))
-
-    def test_language_fetch_paginates_repositories_and_language_edges(self):
-        def page(cursor, **content):
-            return {**content, "pageInfo": {"hasNextPage": cursor is not None, "endCursor": cursor}}
-
-        def language(name, size):
-            return {"node": {"name": name}, "size": size}
-
-        first = {"user": {"repositories": page("repo-cursor", nodes=[
-            {"id": "repo-a", "languages": page("lang-cursor", edges=[language("Python", 10)])},
-        ])}}
-        second = {"node": {"languages": page(None, edges=[language("Java", 15)])}}
-        third = {"user": {"repositories": page(None, nodes=[
-            {"id": "repo-b", "languages": page(None, edges=[language("Python", 25)])},
-        ])}}
-        with patch.object(activity, "graphql", side_effect=[first, second, third]) as api:
-            self.assertEqual({"Python": 35, "Java": 15}, activity.fetch_languages("Example", "token"))
-        self.assertEqual([{"login": "Example", "cursor": None}, {"id": "repo-a", "cursor": "lang-cursor"},
-                          {"login": "Example", "cursor": "repo-cursor"}],
-                         [call.args[1] for call in api.call_args_list])
+    def test_panels_are_transparent_and_adapt_to_the_page_theme(self):
+        streak, calendar = activity.render(fixture(), "2026-01-10")
+        for svg in (streak, calendar):
+            root = ET.fromstring(svg)
+            self.assertIn("prefers-color-scheme: dark", root.findtext("{*}style"))
+            self.assertFalse(any(int(rect.get("width")) >= 100 for rect in root.findall("{*}rect")))
+        cells = ET.fromstring(calendar).findall(".//{*}rect[{*}title]")
+        for cell in cells:
+            zero = cell.findtext("{*}title").endswith(": 0 contribution(s)")
+            self.assertEqual(zero, cell.get("fill") == "var(--empty)")
 
     def test_invalid_data_rejected(self):
         data = fixture()
         data["contributionsCollection"]["contributionCalendar"]["weeks"][0]["contributionDays"][0]["contributionCount"] = -1
         with self.assertRaises(ValueError):
-            activity.render(data,"2026-01-01", {})
+            activity.render(data,"2026-01-01")
 
     def test_static_svg_files(self):
         for path in (ROOT/"assets").glob("*.svg"):
