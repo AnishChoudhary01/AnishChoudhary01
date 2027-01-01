@@ -1,5 +1,6 @@
 """Generate GitHub activity SVGs from the official GraphQL API, no dependencies."""
 import argparse
+from collections import Counter
 import datetime as dt
 import json
 import os
@@ -8,11 +9,12 @@ import urllib.request
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
-ACTIVITY_ASSETS = ("streak.svg", "contributions.svg")
+ACTIVITY_ASSETS = ("activity-overview.svg", "activity-overview-mobile.svg", "contributions.svg")
 QUERY = """
 query($login: String!) {
   user(login: $login) {
     login
+    createdAt
     contributionsCollection {
       contributionCalendar {
         totalContributions
@@ -22,7 +24,45 @@ query($login: String!) {
   }
 }
 """
+HISTORY_QUERY = """
+query($login: String!, $start: DateTime!, $end: DateTime!) {
+  user(login: $login) {
+    contributionsCollection(from: $start, to: $end) {
+      contributionCalendar {
+        weeks { contributionDays { date contributionCount } }
+      }
+    }
+  }
+}
+"""
+LANGUAGE_FIELDS = """
+  pageInfo { hasNextPage endCursor }
+  edges { size node { name } }
+"""
+REPOSITORIES_QUERY = """
+query($login: String!, $cursor: String) {
+  user(login: $login) {
+    repositories(first: 50, after: $cursor, privacy: PUBLIC, ownerAffiliations: [OWNER], isFork: false) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        id
+        languages(first: 100) { """ + LANGUAGE_FIELDS + """ }
+      }
+    }
+  }
+}
+"""
+MORE_LANGUAGES_QUERY = """
+query($id: ID!, $cursor: String!) {
+  node(id: $id) {
+    ... on Repository {
+      languages(first: 100, after: $cursor) { """ + LANGUAGE_FIELDS + """ }
+    }
+  }
+}
+"""
 PALETTE = ("var(--empty)", "#3d235e", "#6537a5", "#9260e5", "#d8baff")
+LANGUAGE_PALETTE = ("#884bc6", "#c99cf0", "#a370e1", "#5f328a", "#ddbbf4", "#7953b6", "#b18ad4")
 MONO = "ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace"
 SANS = "Arial, Helvetica, sans-serif"
 INK = "var(--ink)"
@@ -73,8 +113,8 @@ COURIER_MOTION = """<style>
 </style>"""
 
 
-def fetch(login, token):
-    payload = json.dumps({"query": QUERY, "variables": {"login": login}}).encode()
+def graphql(query, variables, token):
+    payload = json.dumps({"query": query, "variables": variables}).encode()
     req = urllib.request.Request("https://api.github.com/graphql", data=payload,
         headers={"Authorization": "Bearer " + token, "Content-Type": "application/json",
                  "User-Agent": "Midnight-Protocol-Profile"})
@@ -83,18 +123,91 @@ def fetch(login, token):
     if data.get("errors"):
         raise RuntimeError("GitHub GraphQL returned errors: " + "; ".join(
             error.get("message", "unknown error") for error in data["errors"]))
-    user = data.get("data", {}).get("user")
+    return data["data"]
+
+
+def fetch(login, token):
+    user = graphql(QUERY, {"login": login}, token).get("user")
     if not user or user["login"].lower() != login.lower():
         raise ValueError("GitHub did not return the requested user.")
     return user
+
+
+def annual_windows(created, now):
+    """Yield inclusive API timestamps for separate, nonoverlapping calendar years."""
+    if created > now:
+        raise ValueError("GitHub returned an account creation time in the future.")
+    zone = dt.timezone.utc
+    first = created.date()
+    while first <= now.date():
+        last = min(now.date(), dt.date(first.year, 12, 31), first + dt.timedelta(days=364))
+        start = max(created, dt.datetime.combine(first, dt.time.min, zone))
+        end = min(now, dt.datetime.combine(last, dt.time.max, zone))
+        yield start, end
+        first = last + dt.timedelta(days=1)
+
+
+def fetch_lifetime(login, token, created, now):
+    totals = {}
+    for start, end in annual_windows(created, now):
+        response = graphql(HISTORY_QUERY, {
+            "login": login, "start": start.isoformat(), "end": end.isoformat(),
+        }, token)
+        weeks = response["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+        period_counts = {}
+        for week in weeks:
+            for value in week["contributionDays"]:
+                day = dt.date.fromisoformat(value["date"])
+                if start.date() <= day <= end.date():
+                    count = value["contributionCount"]
+                    if type(count) is not int or count < 0:
+                        raise ValueError(f"GitHub returned an invalid contribution count for {day}.")
+                    if period_counts.setdefault(day, count) != count:
+                        raise ValueError(f"GitHub returned conflicting contribution counts for {day}.")
+        expected = (end.date() - start.date()).days + 1
+        if len(period_counts) != expected:
+            raise ValueError(f"GitHub returned {len(period_counts)} of {expected} dates for {start.year}.")
+        totals.update(period_counts)
+    return totals
+
+
+def next_cursor(page):
+    info = page["pageInfo"]
+    if not info["hasNextPage"]:
+        return None
+    if not info["endCursor"]:
+        raise ValueError("GitHub returned an incomplete page cursor.")
+    return info["endCursor"]
+
+
+def fetch_languages(login, token):
+    totals = Counter()
+    cursor = None
+    while True:
+        repositories = graphql(REPOSITORIES_QUERY, {"login": login, "cursor": cursor}, token)
+        repositories = repositories["user"]["repositories"]
+        for repository in repositories["nodes"]:
+            languages = repository["languages"]
+            while languages is not None:
+                for edge in languages["edges"]:
+                    totals[edge["node"]["name"]] += edge["size"]
+                language_cursor = next_cursor(languages)
+                if language_cursor is None:
+                    break
+                response = graphql(MORE_LANGUAGES_QUERY,
+                                   {"id": repository["id"], "cursor": language_cursor}, token)
+                languages = response["node"]["languages"]
+        cursor = next_cursor(repositories)
+        if cursor is None:
+            return totals
 
 
 def text(x,y,label,size=13,color=MUTED,weight=400,extra="",family=MONO):
     return f'<text x="{x}" y="{y}" fill="{color}" font-family="{family}" font-size="{size}" font-weight="{weight}" {extra}>{escape(str(label))}</text>'
 
 
-def shell(height,title,desc,body):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{height}" viewBox="0 0 900 {height}" role="img" aria-labelledby="title desc">
+def shell(height,title,desc,body,width=900):
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
 <title id="title">{escape(title)}</title><desc id="desc">{escape(desc)}</desc>
 {THEME}
 {body}
@@ -107,7 +220,8 @@ def pending():
                      text(28, 38, label, 26, INK, 700, family=SANS)
                      + text(28, 80, "AWAITING FIRST SYNC", 23, VIOLET, 600, family=SANS))
 
-    return panel("Streak statistics"), panel("Contribution calendar")
+    overview = panel("Activity overview")
+    return overview, overview, panel("Contribution calendar")
 
 
 def streaks(dates, counts, as_of):
@@ -137,32 +251,94 @@ def period(start, end):
     return first + " – " + last
 
 
-def render_streaks(dates, counts, total, updated):
-    current, longest = streaks(dates, counts, dt.date.fromisoformat(updated))
-    values = [("Total Contributions", f"{total:,}", period(min(dates), max(dates)))]
+def streak_column(daily, created, as_of):
+    if not daily or min(daily) != created or max(daily) != as_of:
+        raise ValueError("The lifetime contribution dates do not match the account history.")
+    if len(daily) != (as_of - created).days + 1:
+        raise ValueError("The lifetime contribution history contains missing days.")
+    current, longest = streaks(daily.keys(), daily.values(), as_of)
+    values = [("Total Contributions", f"{sum(daily.values()):,}", (created, as_of))]
     for title, run in [("Current Streak", current), ("Longest Streak", longest)]:
         length = (run[1] - run[0]).days + 1 if run else 0
-        duration = f"{length:,} {'day' if length == 1 else 'days'}"
-        values.append((title, duration, period(*run) if run else "No active dates"))
+        values.append((title, f"{length:,} {'day' if length == 1 else 'days'}", run))
 
     elements = [
-        text(28, 39, "Streak statistics", 26, INK, 700, family=SANS),
+        text(12, 25, "Streak Statistics", 20, INK, 700, family=SANS),
+        text(12, 48, f"GitHub member since {period(created, created)}", 15, MUTED, family=SANS),
+        '<g transform="translate(218 108) scale(.75) translate(-450 -106)">',
         '<path d="M468 55A54 54 0 1 1 432 55" fill="none" stroke="var(--ring)" '
         'stroke-width="3.5" stroke-linecap="round"/>',
         '<path d="M455 37a15 15 0 1 0 10 22 16 16 0 0 1-10-22Z" fill="var(--violet)"/>',
+        "</g>",
     ]
-    for i, (label, value, dates_label) in enumerate(values):
-        x = 150 + i * 300
+    summaries = []
+    for i, (label, value, dates) in enumerate(values):
+        x = 73 + i * 145
+        center = 'text-anchor="middle"'
         if i == 1:
             number, unit = value.split()
-            elements.extend([text(x, 116, number, 41, VIOLET, 700, 'text-anchor="middle"', SANS),
-                             text(x, 140, unit, 19, MUTED, 600, 'text-anchor="middle"', SANS)])
+            elements.extend([text(x, 116, number, 31, VIOLET, 700, center, SANS),
+                             text(x, 135, unit, 14, MUTED, 600, center, SANS)])
         else:
-            elements.append(text(x, 120, value, 45 if i == 0 else 40, VIOLET, 700, 'text-anchor="middle"', SANS))
-        elements.extend([text(x, 186, label, 23, INK, 700, 'text-anchor="middle"', SANS),
-                         text(x, 215, dates_label, 19, MUTED, 400, 'text-anchor="middle"', SANS)])
-    desc = "; ".join(f"{label}: {value} ({dates_label})" for label, value, dates_label in values)
-    return shell(225, "Streak statistics", desc + f". GitHub calendar synced {updated} UTC.", "".join(elements))
+            elements.append(text(x, 119, value, 34 if i == 0 else 30, VIOLET, 700, center, SANS))
+        fit = center + (' textLength="134" lengthAdjust="spacingAndGlyphs"' if i == 0 else "")
+        elements.append(text(x, 169, label, 17, INK, 700, fit, SANS))
+        if dates:
+            start, end = dates
+            elements.append(text(x, 192, period(start, start), 14, MUTED, 400, center, SANS))
+            if start != end:
+                elements.append(text(x, 210, f"to {period(end, end)}", 14, MUTED, 400, center, SANS))
+        else:
+            elements.append(text(x, 192, "No active dates", 14, MUTED, 400, center, SANS))
+        summaries.append(f"{label}: {value} ({period(*dates) if dates else 'No active dates'})")
+    return "".join(elements), "; ".join(summaries)
+
+
+def language_column(language_bytes):
+    if any(type(value) is not int or value < 0 for value in language_bytes.values()):
+        raise ValueError("Invalid GitHub language byte count.")
+    ranked = sorted(((name, size) for name, size in language_bytes.items()
+                     if size and name.casefold() != "jupyter notebook"),
+                    key=lambda item: (-item[1], item[0].casefold()))
+    elements = [
+        text(12, 25, "Most Used Languages", 20, INK, 700, family=SANS),
+        text(12, 48, "Excludes Jupyter Notebook", 15, MUTED, family=SANS),
+    ]
+    if not ranked:
+        elements.append(text(12, 92, "No source-language bytes reported.", 16, MUTED, family=SANS))
+        return "".join(elements), "No source-language bytes reported, excluding Jupyter Notebook."
+    total = sum(size for _, size in ranked)
+    entries = ranked[:6]
+    if len(ranked) > 6:
+        entries.append(("Other", sum(size for _, size in ranked[6:])))
+    cursor = 0
+    summaries = []
+    for i, (name, size) in enumerate(entries):
+        color = LANGUAGE_PALETTE[i]
+        x0 = 12 + 412 * cursor / total
+        cursor += size
+        x1 = 12 + 412 * cursor / total
+        elements.append(f'<rect class="language-segment" x="{x0:.5f}" y="64" width="{x1-x0:.5f}" height="14" fill="{color}"/>')
+        x = 12 + i % 2 * 212
+        y = 105 + i // 2 * 26
+        percent = "<0.1%" if size / total < .001 else f"{size / total:.1%}"
+        elements.append(f'<circle cx="{x+5}" cy="{y-5}" r="5" fill="{color}"/>')
+        fit = 'textLength="130" lengthAdjust="spacingAndGlyphs"' if len(name) > 17 else ""
+        elements.extend([text(x + 18, y, name, 16, INK, 600, fit, SANS),
+                         text(x + 200, y, percent, 16, VIOLET, 600, 'text-anchor="end"', SANS)])
+        summaries.append(f"{name}: {percent}")
+    elements.append(text(12, 210, "Detected bytes in owned public repositories, excluding forks.", 13, MUTED, family=SANS))
+    return "".join(elements), "Excludes Jupyter Notebook. " + "; ".join(summaries)
+
+
+def render_overviews(daily, created, as_of, language_bytes):
+    streak, streak_desc = streak_column(daily, created, as_of)
+    languages, languages_desc = language_column(language_bytes)
+    title = "Lifetime GitHub contribution statistics and most used languages"
+    desc = f"GitHub account created {created}. {streak_desc}. {languages_desc}."
+    desktop = shell(222, title, desc, streak + '<g transform="translate(464 0)">' + languages + '</g>')
+    mobile = shell(445, title, desc, streak + '<g transform="translate(0 222)">' + languages + '</g>', width=436)
+    return desktop, mobile
 
 
 def courier_track(start_x, end_x, y):
@@ -182,7 +358,7 @@ def courier_track(start_x, end_x, y):
     return parts
 
 
-def render(user, updated):
+def render_calendar(user):
     calendar = user["contributionsCollection"]["contributionCalendar"]
     weeks = calendar["weeks"]
     if not 1 <= len(weeks) <= 54:
@@ -200,7 +376,6 @@ def render(user, updated):
     total = calendar["totalContributions"]
     if not isinstance(total, int) or total < 0:
         raise ValueError("Unexpected statistic")
-    stats = render_streaks(dates, counts, total, updated)
     cell = 12
     step = 15
     x0 = 60
@@ -249,7 +424,7 @@ def render(user, updated):
     contribution = shell(269, "Contribution Calendar",
                          f"GitHub contributions from {start} to {end}: {total:,} contributions.",
                          "".join(graph))
-    return stats, contribution
+    return contribution
 
 
 def main():
@@ -267,8 +442,11 @@ def main():
         if not token:
             parser.error("GITHUB_TOKEN is required for a genuine data sync.")
         user = fetch(args.user, token)
-        updated = dt.datetime.now(dt.timezone.utc).date().isoformat()
-        artifacts = render(user, updated)
+        now = dt.datetime.now(dt.timezone.utc)
+        created = dt.datetime.fromisoformat(user["createdAt"].replace("Z", "+00:00")).astimezone(dt.timezone.utc)
+        daily = fetch_lifetime(args.user, token, created, now)
+        languages = fetch_languages(args.user, token)
+        artifacts = (*render_overviews(daily, created.date(), now.date(), languages), render_calendar(user))
     args.assets.mkdir(parents=True, exist_ok=True)
     for name, content in zip(ACTIVITY_ASSETS, artifacts):
         temp = args.assets/(name+".tmp")
