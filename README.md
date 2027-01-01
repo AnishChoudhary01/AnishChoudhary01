@@ -8,13 +8,6 @@ I'm **Anish Choudhary**, a B.Tech Computer Science student at BML Munjal Univers
 
 I'm currently focusing on **Java, backend engineering, distributed systems fundamentals, and agentic AI**.
 
-<p align="center">
-  <a href="#technical-arsenal">Technical Arsenal</a> ·
-  <a href="#github-activity">GitHub Activity</a> ·
-  <a href="https://github.com/AnishChoudhary01?tab=repositories">Repositories</a> ·
-  <a href="https://www.linkedin.com/in/anish-choudhary-0089a1342">LinkedIn</a>
-</p>
-
 ## Technical Arsenal
 
 ### <img src="assets/skills-waxing-crescent.svg" width="42" height="32" alt=""> &nbsp;Languages
@@ -44,9 +37,3 @@ LLMs, RAG, MCP, A2A, Google&nbsp;ADK, CrewAI
 <a href="https://github.com/AnishChoudhary01"><img src="assets/contributions.svg" alt="Single-row GitHub contribution calendar with a violet scanner below the grid." width="100%"></a>
 
 <sub>Source: GitHub GraphQL API. The contribution calendar covers the range returned by GitHub; statistics refresh daily.</sub>
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/anish-choudhary-0089a1342">Connect on LinkedIn</a>
-</p>
-
-<img src="assets/footer.svg" alt="End of transmission." width="100%">
