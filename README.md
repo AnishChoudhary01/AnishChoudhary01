@@ -11,7 +11,6 @@ I'm currently focusing on **Java, backend engineering, distributed systems funda
 <p align="center">
   <a href="#technical-arsenal">Technical Arsenal</a> ·
   <a href="#github-activity">GitHub Activity</a> ·
-  <a href="#featured-projects">Featured Projects</a> ·
   <a href="https://github.com/AnishChoudhary01?tab=repositories">Repositories</a> ·
   <a href="https://www.linkedin.com/in/anish-choudhary-0089a1342">LinkedIn</a>
 </p>
@@ -45,14 +44,6 @@ LLMs, RAG, MCP, A2A, Google&nbsp;ADK, CrewAI
 <a href="https://github.com/AnishChoudhary01"><img src="assets/contributions.svg" alt="Single-row GitHub contribution calendar with a violet scanner below the grid." width="100%"></a>
 
 <sub>Source: GitHub GraphQL API. The contribution calendar covers the range returned by GitHub; statistics refresh daily.</sub>
-
-## Featured Projects
-
-[![CyberRecon — Multi-agent cybersecurity investigation. Evidence correlation, MITRE ATT&CK, RAG. Python, ADK, CrewAI, FastAPI.](assets/cyberrecon.svg)](https://github.com/AnishChoudhary01?tab=repositories&q=CyberRecon)
-
-[![Flood Detection — Spatiotemporal flood intelligence. Satellite imagery, terrain and predictive models. PyTorch, Sentinel, geospatial data.](assets/flood.svg)](https://github.com/AnishChoudhary01?tab=repositories&q=flood)
-
-[![OutreachOS — Full-stack email automation. Persistent scheduling, retries and rate limiting. Node.js, BullMQ, Redis, PostgreSQL.](assets/outreachos.svg)](https://github.com/AnishChoudhary01?tab=repositories&q=Outreach)
 
 <p align="center">
   <a href="https://www.linkedin.com/in/anish-choudhary-0089a1342">Connect on LinkedIn</a>
