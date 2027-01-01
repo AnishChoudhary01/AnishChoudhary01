@@ -12,62 +12,12 @@ activity = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(activity)
 
 
-def fixture():
-    # Synthetic input used for in-memory renderer tests only; never committed as a published statistic.
-    start = dt.date(2025,1,5)
-    weeks = []
-    for w in range(53):
-        days = []
-        for r in range(7):
-            day = start+dt.timedelta(days=w*7+r)
-            days.append(dict(date=day.isoformat(),weekday=r,contributionCount=(w+r)%5))
-        weeks.append(dict(contributionDays=days))
-    return dict(login="Example", contributionsCollection=dict(
-                contributionCalendar=dict(totalContributions=sum(d["contributionCount"] for w in weeks for d in w["contributionDays"]),weeks=weeks)))
-
-
 class ActivityTests(unittest.TestCase):
     def test_placeholders_no_fictional_statistics(self):
         for svg in activity.pending():
             ET.fromstring(svg)
             self.assertIn("AWAITING FIRST SYNC",svg)
             self.assertNotIn("0 contributions",svg)
-
-    def test_real_values_from_input(self):
-        data = fixture()
-        graph = activity.render_calendar(data)
-        parsed = ET.fromstring(graph)
-        calendar = data["contributionsCollection"]["contributionCalendar"]
-        total = calendar["totalContributions"]
-        self.assertIn(f"{total:,} contributions",graph)
-        cells = parsed.findall(".//{*}rect[{*}title]")
-        expected = [f"{day['date']}: {day['contributionCount']} contribution(s)"
-                    for week in calendar["weeks"] for day in week["contributionDays"]]
-        self.assertEqual(expected, [cell.find("{*}title").text for cell in cells])
-
-        self.assertEqual(len(calendar["weeks"]), len({cell.get("x") for cell in cells}))
-        self.assertEqual(7, len({cell.get("y") for cell in cells}))
-        run = parsed.find(".//{*}g[@class='motion']/{*}animateTransform")
-        self.assertIsNotNone(run)
-        first_x, y = map(int, run.get("from").split())
-        last_x, end_y = map(int, run.get("to").split())
-        self.assertEqual(y, end_y)
-        self.assertLess(y, min(int(cell.get("y")) for cell in cells))
-        self.assertEqual(first_x, int(cells[0].get("x")) + 6)
-        self.assertEqual(last_x, int(cells[-1].get("x")) + 6)
-        self.assertIn("prefers-reduced-motion: reduce", graph)
-
-    def test_single_week_has_stationary_courier(self):
-        data = fixture()
-        calendar = data["contributionsCollection"]["contributionCalendar"]
-        calendar["weeks"] = calendar["weeks"][:1]
-        calendar["totalContributions"] = sum(day["contributionCount"]
-                                             for day in calendar["weeks"][0]["contributionDays"])
-        graph = activity.render_calendar(data)
-        parsed = ET.fromstring(graph)
-        self.assertEqual(7, len(parsed.findall(".//{*}rect[{*}title]")))
-        self.assertIsNotNone(parsed.find(".//{*}use[@href='#lunar-courier']"))
-        self.assertIsNone(parsed.find(".//{*}animateTransform"))
 
     def test_streaks_count_consecutive_dates_and_allow_the_open_day(self):
         first = dt.date(2027, 1, 1)
@@ -80,24 +30,19 @@ class ActivityTests(unittest.TestCase):
         self.assertEqual((None, longest), activity.streaks(dates, counts, tomorrow))
         self.assertEqual((None, None), activity.streaks(dates, [0] * len(dates), tomorrow))
 
-    def test_panels_are_transparent_and_adapt_to_the_page_theme(self):
+    def test_overviews_are_transparent_compact_and_have_no_visible_dates(self):
         day = dt.date(2027, 1, 1)
         desktop, mobile = activity.render_overviews({day: 2}, day, day, {"Python": 9})
-        calendar = activity.render_calendar(fixture())
-        for svg in (desktop, mobile, calendar):
+        for svg in (desktop, mobile):
             root = ET.fromstring(svg)
             self.assertIn("prefers-color-scheme: dark", root.findtext("{*}style"))
-            self.assertFalse(any(int(rect.get("height")) >= 100 for rect in root.findall("{*}rect")))
-        cells = ET.fromstring(calendar).findall(".//{*}rect[{*}title]")
-        for cell in cells:
-            zero = cell.findtext("{*}title").endswith(": 0 contribution(s)")
-            self.assertEqual(zero, cell.get("fill") == "var(--empty)")
-
-    def test_invalid_data_rejected(self):
-        data = fixture()
-        data["contributionsCollection"]["contributionCalendar"]["weeks"][0]["contributionDays"][0]["contributionCount"] = -1
-        with self.assertRaises(ValueError):
-            activity.render_calendar(data)
+            self.assertTrue(all(rect.get("class") == "language-segment" for rect in root.findall(".//{*}rect")))
+            for label in root.findall(".//{*}text"):
+                self.assertLessEqual(int(label.get("font-size")), 24)
+                self.assertLessEqual(int(label.get("font-weight")), 600)
+                self.assertNotIn("2027", label.text)
+                self.assertNotIn("member since", label.text.lower())
+            self.assertNotIn("lunar-courier", svg)
 
     def test_history_deduplicates_annual_edges_and_keeps_cross_year_streak(self):
         created = dt.datetime(2026, 12, 30, 15, tzinfo=dt.timezone.utc)

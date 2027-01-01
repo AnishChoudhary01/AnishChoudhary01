@@ -25,13 +25,13 @@ Visit https://github.com/AnishChoudhary01 to see the profile. You do not need to
 1. Open the profile repository → **Actions**.
 2. Enable workflows if prompted.
 3. Select **Midnight Protocol — refresh activity** → **Run workflow** on the default branch.
-4. After the run succeeds, refresh your profile to see the lifetime streak statistics, most used languages, and rolling contribution calendar.
+4. After the run succeeds, refresh your profile to see the lifetime streak statistics and most used languages. GitHub displays its native contribution graph below the README.
 
 The workflow uses the automatically issued repository `GITHUB_TOKEN` and requests repository contents write permission to commit the activity assets. It runs daily at 02:37 UTC, on manual request, and when its code or workflow changes. It skips non-default branches.
 
 If a run is blocked by repository or organization policy, check Settings → Actions → General and the branch rules. If GraphQL rejects the repository token, optionally create a minimally scoped dedicated token permitted to read the intended GitHub user data, save it as a repository Actions secret (for example `PROFILE_READ_TOKEN`), and change only the token reference in the **Generate activity** step. Never paste tokens in a README or commit them. The push still uses the checkout token and requires permission. A failed API request leaves the last good committed data intact.
 
-GitHub's hosted renderer may cache SVGs briefly. If animations are disabled or unsupported, the underlying artwork and calendar remain visible. Reduced-motion CSS hides the moving decorative elements in supporting viewers. No JavaScript or external dependencies are required.
+GitHub's hosted renderer may cache SVGs briefly. No JavaScript or external dependencies are required.
 
 ## 4. Customize the projects
 
@@ -61,8 +61,6 @@ Don't render sample data into the published repository. Tests exercise the rende
 - **Total contributions** sums the daily counts GitHub returns from account creation through the current UTC date. The updater fetches nonoverlapping annual ranges and counts each calendar date once.
 - **Current and longest streaks** count consecutive dates with at least one contribution across the full available history, including year boundaries. The current streak can end yesterday while the current UTC day is still open.
 - **Most used languages** measures detected source bytes in owned public repositories, excluding forks and Jupyter Notebook. Other combines the languages outside the top six.
-- The contribution calendar uses GitHub's separate rolling annual range.
-- The calendar gives equal daily counts the same violet shade. The courier moves above the grid and docks without covering any cells.
 - Private contribution visibility follows GitHub account and token permissions; only use visibility you're comfortable publishing.
 - Updates are dated UTC; scheduled publication can be delayed by GitHub, and scheduled workflows in inactive public repositories may be disabled by GitHub.
 
